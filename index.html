@@ -445,15 +445,17 @@ function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new File
 function wipeAll(){if(!confirm("Erase ALL data on this device? Export a backup first if unsure."))return;DB={history:[]};save(DB);toast("Erased");renderHome();}
 
 /* ============ TIMER ============ */
-let timerInt=null,timerEnd=0;
+let timerInt=null,timerEnd=0,audioCtx=null;
 const tBar=document.getElementById('timerBar'),tTime=document.getElementById('timerTime'),tLbl=document.getElementById('timerLbl');
-function startTimer(sec){timerEnd=Date.now()+sec*1000;
+function primeAudio(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();}catch(e){}}
+function beep(){if(!audioCtx)return;const t=audioCtx.currentTime;[0,0.3,0.6].forEach(off=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(0.0001,t+off);g.gain.exponentialRampToValueAtTime(0.4,t+off+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.18);o.start(t+off);o.stop(t+off+0.2);});}
+function startTimer(sec){primeAudio();timerEnd=Date.now()+sec*1000;
   const hb=document.querySelector('header');tBar.style.top=(hb?hb.offsetHeight:52)+'px';
   tBar.classList.add('show');document.body.classList.add('timer-on');
   tick();clearInterval(timerInt);timerInt=setInterval(tick,250);}
 function tick(){let rem=Math.round((timerEnd-Date.now())/1000);
   if(rem<=0){rem=0;tLbl.textContent="Rest done — go!";tTime.style.color="var(--good)";
-    if(timerInt){clearInterval(timerInt);timerInt=null;navigator.vibrate&&navigator.vibrate([200,100,200]);}}
+    if(timerInt){clearInterval(timerInt);timerInt=null;navigator.vibrate&&navigator.vibrate([200,100,200]);beep();}}
   else{tLbl.textContent="Rest";tTime.style.color="";}
   const m=Math.floor(rem/60),s=rem%60;tTime.textContent=`${m}:${String(s).padStart(2,'0')}`;}
 document.getElementById('timerAdd').onclick=()=>{timerEnd+=30000;if(!timerInt)timerInt=setInterval(tick,250);tick();};
