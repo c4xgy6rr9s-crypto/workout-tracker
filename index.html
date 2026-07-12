@@ -3,24 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#ffe4d4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Lift + Run</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23cfe9f7'/><text x='32' y='35' font-size='44' text-anchor='middle' dominant-baseline='central'>%F0%9F%8F%8B%F0%9F%8F%BB%E2%80%8D%E2%99%80%EF%B8%8F</text></svg>">
+<title>Peachy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23ffe3d0'/><text x='32' y='36' font-size='40' text-anchor='middle' dominant-baseline='central'>%F0%9F%8D%91</text></svg>">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
   :root{
-    --bg:#0f1115; --card:#181b22; --card2:#1f232c; --line:#2a2f3a;
-    --txt:#e8ebf0; --muted:#8b93a3; --accent:#ff7a45; --accent2:#5b8cff;
-    --good:#3ecf8e; --run:#2bb3ff; --radius:16px;
+    /* Peachy 🍑 — light peach with plum accents */
+    --bg:#ffe4d4; --card:#fff8f4; --card2:#ffeadf; --line:#f4d3c2;
+    --txt:#3d2545; --muted:#9a7f8d; --accent:#ff9166; --accent2:#8a5a9a;
+    --good:#f8517f; --run:#9b5de0; --radius:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     background:var(--bg); color:var(--txt); line-height:1.4; padding:0 0 90px; min-height:100vh;
     -webkit-text-size-adjust:100%;}
-  header{position:sticky; top:0; z-index:20; background:rgba(15,17,21,.92); backdrop-filter:blur(10px);
+  header{position:sticky; top:0; z-index:20; background:rgba(255,228,212,.92); backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line); padding:14px 18px; display:flex; align-items:center; gap:10px;}
   header .logo{font-size:22px}
   header h1{font-size:18px; margin:0; font-weight:700; letter-spacing:.3px; flex:1}
@@ -44,11 +45,7 @@
   .dow .today-tag{font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
   .day-badge{width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;
     justify-content:center;font-size:20px;}
-  .t-lift{background:linear-gradient(135deg,#ff7a45,#ff5470)}
-  .t-pull{background:linear-gradient(135deg,#5b8cff,#7b5bff)}
-  .t-full{background:linear-gradient(135deg,#3ecf8e,#2bb3ff)}
-  .t-run{background:linear-gradient(135deg,#2bb3ff,#5b8cff)}
-  .t-park{background:linear-gradient(135deg,#a06bff,#ff5fb0)}
+  .t-lift,.t-pull,.t-full,.t-run,.t-park{background:linear-gradient(135deg,#4a2b5c,#301d40)}
   .day-info{flex:1;min-width:0}
   .day-info .t{font-weight:700;font-size:15px}
   .day-info .s{font-size:12px;color:var(--muted);margin-top:1px}
@@ -61,11 +58,20 @@
   .ex-head{padding:14px 16px; display:flex; align-items:center; gap:10px}
   .ex-head .num{width:26px;height:26px;border-radius:8px;background:var(--card2);flex:none;
     display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted)}
-  .ex.done .ex-head .num{background:var(--good);color:#06281b}
+  .ex.done .ex-head .num{background:var(--good);color:#3a0f22}
   .ex-head .name{flex:1;font-weight:700;font-size:15px}
   .ex-head .target{font-size:13px;color:var(--muted)}
   .ex-note{padding:0 16px 8px 52px;font-size:12px;color:var(--muted);margin-top:-2px;font-style:italic}
   .last-line{padding:0 16px 6px 52px;font-size:12px;color:var(--accent2)}
+  .bump-line{padding:0 16px 8px 52px;font-size:12.5px;color:var(--good);font-weight:600}
+  .bump-line b{color:var(--good)}
+  .ex-head{cursor:pointer;user-select:none}
+  .exchev{color:var(--muted);font-size:13px;flex:none;width:14px;text-align:center}
+  .exbump{flex:none;font-size:13px}
+  .ex .ex-note,.ex .last-line,.ex .bump-line,.ex .sets{display:none}
+  .ex.open .ex-note,.ex.open .last-line,.ex.open .bump-line,.ex.open .sets{display:block}
+  .day-card.donetoday{border-color:var(--good)}
+  .day-card.donetoday .chev{color:var(--good);font-weight:800}
   .sets{padding:4px 12px 12px}
   .set-row{display:flex;align-items:center;gap:8px;padding:6px 4px}
   .set-row .sn{width:42px;font-size:13px;color:var(--muted);font-weight:600}
@@ -77,7 +83,7 @@
   .set-row .fld .u{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);pointer-events:none}
   .set-row .chk{width:42px;height:42px;flex:none;border-radius:10px;border:1px solid var(--line);
     background:var(--card2);color:var(--muted);font-size:20px;display:flex;align-items:center;justify-content:center;}
-  .set-row .chk.on{background:var(--good);border-color:var(--good);color:#06281b}
+  .set-row .chk.on{background:var(--good);border-color:var(--good);color:#3a0f22}
   .col-head{display:flex;gap:8px;padding:2px 4px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
   .col-head .sn{width:42px}.col-head .c1,.col-head .c2{flex:1;text-align:center}.col-head .c3{width:42px}
 
@@ -93,7 +99,7 @@
   .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;}
   .btn-primary{background:var(--accent);color:#1a0c05}
   .btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
-  .btn-good{background:var(--good);color:#06281b}
+  .btn-good{background:var(--good);color:#3a0f22}
 
   #timerBar{position:fixed;left:0;right:0;top:0;z-index:15;background:var(--card2);border-bottom:1px solid var(--line);
     padding:12px 16px;display:none;align-items:center;gap:12px;max-width:560px;margin:0 auto;box-shadow:0 6px 16px rgba(0,0,0,.35);}
@@ -126,6 +132,14 @@
   .empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:.95}
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
+  #confetti.show{display:block}
+  .cheer{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%) scale(.6);z-index:61;
+    background:linear-gradient(135deg,#ff9a76,#ff5f8a);color:#fff;padding:16px 26px;border-radius:18px;
+    font-size:21px;font-weight:800;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.45);opacity:0;pointer-events:none;
+    transition:opacity .25s cubic-bezier(.2,.9,.3,1.4), transform .25s cubic-bezier(.2,.9,.3,1.4)}
+  .cheer.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .cheer .sub{font-size:13px;font-weight:600;margin-top:5px;opacity:.95}
   .row-actions{display:flex;gap:10px;margin:10px 0}.row-actions .btn{margin-top:0}
   .note{font-size:12px;color:var(--muted);text-align:center;padding:14px 8px 0;line-height:1.6}
   .plate-out{font-size:14px;color:var(--accent2);text-align:center;padding:6px;font-weight:600}
@@ -133,8 +147,8 @@
 </head>
 <body>
 <header>
-  <span class="logo">🏃‍♀️</span>
-  <h1 id="hdrTitle">Lift + Run</h1>
+  <span class="logo">🍑</span>
+  <h1 id="hdrTitle">Peachy</h1>
   <button id="backBtn" style="display:none">‹ Back</button>
 </header>
 <div class="wrap" id="app"></div>
@@ -146,10 +160,11 @@
   <button id="timerStop">✕</button>
 </div>
 <div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<div class="cheer" id="cheer"></div>
 
 <script>
 /* ============ GOALS / DATES ============ */
-const WEDDING = new Date("2026-09-11T00:00:00");
 const PULLUP  = new Date("2026-12-31T00:00:00");
 
 /* Pull-up progression — the specific exercise changes by phase (see Goals ladder) */
@@ -162,45 +177,44 @@ function pullPhase(){
 }
 const PULL = pullPhase();
 
-/* ============ PROGRAM ============ */
+/* Exercises are in priority order: do top-to-bottom, drop from the bottom if
+   short on the 30 min. equip drives the weight-bump: barbell/machine +2.5, dumbbell +2. */
 const PROGRAM = {
-  MON:{name:"Legs & Glutes", sub:"Knee-strong", icon:"🦵", cls:"t-lift", type:"lift", ex:[
-    {n:"Bulgarian Split Squat ⭐", sets:3, reps:"10/leg", rest:90},
-    {n:"Romanian Deadlift ⭐", sets:3, reps:10, rest:120},
-    {n:"Barbell Hip Thrust ⭐", sets:3, reps:12, rest:120},
-    {n:"Leg Press (or Goblet Squat)", sets:3, reps:12, rest:120},
-    {n:"Standing Calf Raise", sets:4, reps:15, rest:60},
-    {n:"Banded Hip Abduction", sets:3, reps:20, rest:45, note:"glute-med — knee tracking"},
+  MON:{name:"Legs A", sub:"Squat & quads · 30 min", icon:"🦵", cls:"t-lift", type:"lift", ex:[
+    {n:"Bulgarian Split Squat", sets:3, reps:"10/leg", rest:90, equip:"dumbbell", note:"Never skip"},
+    {n:"Romanian Deadlift", sets:3, reps:10, rest:90, equip:"barbell"},
+    {n:"Leg Press (or Goblet Squat)", sets:3, reps:12, rest:90, equip:"machine", note:"First to cut if short on time"},
+    {n:"Banded Hip Abduction", sets:3, reps:20, rest:45, equip:"band", note:"Superset with the calf raise"},
+    {n:"Standing Calf Raise", sets:3, reps:15, rest:45, equip:"machine", note:"Superset with the hip abduction"},
   ]},
-  WED:{name:"Pull & Shoulders", sub:"Pull-up + physique", icon:"💪", cls:"t-pull", type:"lift", ex:[
-    {n:"Lat Pulldown ⭐", sets:4, reps:"8–10", rest:120, note:"heavy — builds the pull-up"},
-    {n:PULL.n, sets:3, reps:PULL.reps, rest:PULL.rest, note:PULL.note},
-    {n:"DB Bent-over Row ⭐", sets:3, reps:10, rest:90},
-    {n:"DB Six-way Shoulder Raise ⭐", sets:3, reps:"ea", rest:60},
-    {n:"Incline DB Press", sets:3, reps:10, rest:90},
-    {n:"Seated DB Overhead Press", sets:3, reps:10, rest:90, note:"vertical press — closes the Big Six (biceps get plenty from all the pulling)"},
+  WED:{name:"Upper", sub:"Pull-up focused · 30 min", icon:"💪", cls:"t-pull", type:"lift", ex:[
+    {n:PULL.n, sets:3, reps:PULL.reps, rest:PULL.rest, equip:"body", note:"Done first, while fresh. "+PULL.note},
+    {n:"Lat Pulldown", sets:4, reps:"8–10", rest:90, equip:"machine", note:"Go heavy"},
+    {n:"DB Bent-over Row", sets:3, reps:10, rest:90, equip:"dumbbell"},
+    {n:"Seated DB Overhead Press", sets:3, reps:10, rest:60, equip:"dumbbell", note:"Superset with the shoulder raise · drop first if short"},
+    {n:"DB Six-way Shoulder Raise", sets:3, reps:"ea", rest:60, equip:"dumbbell", inc:1, note:"Superset with the overhead press"},
   ]},
-  FRI:{name:"Full Body & Core", sub:"2nd pull session", icon:"🔥", cls:"t-full", type:"lift", ex:[
-    {n:PULL.n, sets:4, reps:PULL.reps, rest:PULL.rest, note:"2nd weekly pull — key for the goal · "+PULL.note},
-    {n:"Barbell Hip Thrust ⭐", sets:3, reps:12, rest:120},
-    {n:"Goblet Squat (or Step-up)", sets:3, reps:12, rest:90, note:"2nd quad day — knee-friendly"},
-    {n:"Incline DB Press", sets:3, reps:10, rest:90, note:"makes pushing 2×/week"},
-    {n:"DB Six-way Shoulder Raise ⭐", sets:3, reps:"ea", rest:60},
-    {n:"Hanging Leg Raise", sets:3, reps:12, rest:60},
-    {n:"Plank (sec)", sets:3, reps:45, rest:45},
+  FRI:{name:"Legs B", sub:"Hips & glutes · 30 min", icon:"🔥", cls:"t-full", type:"lift", ex:[
+    {n:"Barbell Hip Thrust", sets:3, reps:12, rest:90, equip:"barbell"},
+    {n:"Single-leg RDL", sets:3, reps:"10/leg", rest:90, equip:"dumbbell"},
+    {n:"Goblet Squat (or Step-up)", sets:3, reps:12, rest:90, equip:"dumbbell", note:"First to cut if short"},
+    {n:"Standing Calf Raise", sets:3, reps:15, rest:45, equip:"machine", note:"Superset with the hanging leg raise"},
+    {n:"Hanging Leg Raise", sets:3, reps:12, rest:45, equip:"body", note:"Optional — do it if you have time"},
   ]},
-  RUN:{name:"Easy Run", sub:"Conversational pace", icon:"🏃‍♀️", cls:"t-run", type:"run"},
-  PARK:{name:"Parkrun", sub:"Optional · 5K quality run", icon:"🏅", cls:"t-park", type:"run"},
+  RUNCLUB:{name:"Run Club", sub:"", icon:"👟", cls:"t-run", type:"check"},
+  RUNEASY:{name:"Easy Run", sub:"30–40 min · easy", icon:"🏃‍♀️", cls:"t-run", type:"run", distMode:"optional"},
+  PARK:{name:"Parkrun", sub:"5K — log your time", icon:"🏅", cls:"t-park", type:"run", distMode:"fixed", dist:5},
+  RUNSUN:{name:"Easy Run", sub:"Log time & distance", icon:"🏃‍♀️", cls:"t-run", type:"run", distMode:"required"},
 };
 // Weekly schedule (dow index from Date.getDay(): 0=Sun)
 const WEEK = [
   {dow:"Mon", g:1, key:"MON"},
-  {dow:"Tue", g:2, key:"RUN"},
+  {dow:"Tue", g:2, key:"RUNCLUB"},
   {dow:"Wed", g:3, key:"WED"},
-  {dow:"Thu", g:4, key:"RUN"},
+  {dow:"Thu", g:4, key:"RUNEASY"},
   {dow:"Fri", g:5, key:"FRI"},
   {dow:"Sat", g:6, key:"PARK"},
-  {dow:"Sun", g:0, key:"REST"},
+  {dow:"Sun", g:0, key:"RUNSUN"},
 ];
 
 /* ============ STORAGE ============ */
@@ -217,6 +231,34 @@ function lastForExercise(name){
   } return null;
 }
 
+/* ---- Auto weight-bump (double progression, snapped to your gym's weights) ---- */
+function repTop(reps){ // top of the rep range, e.g. "8–10"→10, "10/leg"→10, "ea"/"AMRAP"→null
+  if(typeof reps==='number') return reps;
+  const nums=String(reps).match(/\d+/g);
+  return nums ? Math.max(...nums.map(Number)) : null;
+}
+function incFor(e){ // smallest sensible jump for the equipment (kg)
+  if(e.inc) return e.inc;
+  return {barbell:2.5, machine:2.5, dumbbell:2}[e.equip] || 0;
+}
+function snapWeight(x,e){ // land on a weight you can actually load
+  const step = e.equip==='dumbbell' ? 2 : 2.5;
+  return Math.round(x/step)*step;
+}
+function suggestBump(e){ // prompt only if last time = same weight on every set AND top reps hit
+  const inc=incFor(e); if(!inc) return null;
+  const top=repTop(e.reps); if(top==null) return null;
+  const last=lastForExercise(e.name); if(!last) return null;
+  const working=last.sets.filter(s=>parseFloat(s.w)>0);
+  if(working.length < e.sets) return null;
+  const w0=parseFloat(working[0].w);
+  if(!working.every(s=>parseFloat(s.w)===w0)) return null;
+  if(!working.every(s=>(parseInt(s.r)||0)>=top)) return null;
+  const to=snapWeight(w0+inc,e);
+  if(to<=w0) return null;
+  return {from:w0, to, add:+(to-w0).toFixed(2)};
+}
+
 /* ============ HELPERS ============ */
 const app=document.getElementById('app'),hdrTitle=document.getElementById('hdrTitle'),backBtn=document.getElementById('backBtn');
 let view={screen:'home'};
@@ -227,29 +269,24 @@ function weeksTo(date){return Math.max(0,Math.ceil((date-new Date())/(7*86400000
 
 /* ============ HOME ============ */
 function renderHome(){
-  view={screen:'home'};hdrTitle.textContent="Lift + Run";backBtn.style.display="none";
+  view={screen:'home'};hdrTitle.textContent="Peachy";backBtn.style.display="none";
   const today=new Date().getDay();
+  const streak=weekStreak();
   let h=`<div class="goals">
-    <div class="goal"><div class="big">${weeksTo(WEDDING)}</div><div class="lbl">weeks to 👗 wedding</div></div>
-    <div class="goal"><div class="big">${weeksTo(PULLUP)}</div><div class="lbl">weeks to 🎯 pull-up</div></div>
+    <div class="goal"><div class="big">${weeksTo(PULLUP)}</div><div class="lbl">weeks to 🎯 first pull-up</div></div>
+    <div class="goal"><div class="big">${streak.count}${streak.count?'🔥':''}</div><div class="lbl">${streak.count?'day streak':'start a streak!'}</div></div>
   </div>
   <h2>Your week</h2>`;
   for(const d of WEEK){
     const isToday=d.g===today;
-    if(d.key==="REST"){
-      h+=`<div class="day-card rest ${isToday?'today':''}">
-        <div class="dow"><div class="d">${d.dow}</div>${isToday?'<div class="today-tag">Today</div>':''}</div>
-        <div class="day-badge" style="background:var(--card2)">😴</div>
-        <div class="day-info"><div class="t">Rest</div><div class="s">Recover &amp; refuel</div></div></div>`;
-      continue;
-    }
     const p=PROGRAM[d.key], ls=lastSession(d.key);
-    const lastTxt=ls?`Last ${fmtDate(ls.ts)}`+(p.type==='run'&&ls.run?` · ${ls.run.dist} km`:''):"Not logged yet";
-    h+=`<div class="day-card ${isToday?'today':''}" onclick="startSession('${d.key}')">
+    const doneToday = ls && new Date(ls.ts).toDateString()===new Date().toDateString();
+    const lastTxt=ls?`Last ${fmtDate(ls.ts)}`+(p.type==='run'&&ls.run&&ls.run.dist?` · ${ls.run.dist} km`:''):"Not logged yet";
+    h+=`<div class="day-card ${isToday?'today':''} ${doneToday?'donetoday':''}" onclick="startSession('${d.key}')">
       <div class="dow"><div class="d">${d.dow}</div>${isToday?'<div class="today-tag">Today</div>':''}</div>
       <div class="day-badge ${p.cls}">${p.icon}</div>
-      <div class="day-info"><div class="t">${p.name}</div><div class="s">${p.sub}</div><div class="last">${lastTxt}</div></div>
-      <div class="chev">›</div></div>`;
+      <div class="day-info"><div class="t">${p.name}</div>${p.sub?`<div class="s">${p.sub}</div>`:''}<div class="last">${lastTxt}</div></div>
+      <div class="chev">${doneToday?'✓':'›'}</div></div>`;
   }
   h+=`<h2>More</h2>
     <div class="day-card" onclick="renderGoals()"><div class="dow" style="font-size:20px">🎯</div>
@@ -266,12 +303,15 @@ function renderHome(){
 let SESSION=null;
 function startSession(key){
   const p=PROGRAM[key];
-  if(p.type==='run'){
+  if(p.type==='check'){
+    SESSION={key,type:'check',note:""};
+    renderCheck();
+  } else if(p.type==='run'){
     SESSION={key,type:'run',run:{dist:"",min:"",sec:"",effort:"",notes:""}};
     renderRun();
   } else {
     SESSION={key,type:'lift',entries:p.ex.map(e=>({
-      name:e.n,sets:e.sets,reps:e.reps,rest:e.rest||90,note:e.note||"",
+      name:e.n,sets:e.sets,reps:e.reps,rest:e.rest||90,note:e.note||"",equip:e.equip||"",inc:e.inc||0,open:false,
       log:Array.from({length:e.sets},()=>({w:"",r:"",done:false}))}))};
     renderLift();
   }
@@ -285,15 +325,17 @@ function renderLift(){
     const last=lastForExercise(e.name);
     let lastTxt="";
     if(last){const parts=last.sets.filter(s=>s.w||s.r).map(s=>`${s.w||0}×${s.r||0}`);if(parts.length)lastTxt=`Last: ${parts.join(', ')}`;}
+    const bump=suggestBump(e);
     const allDone=e.log.every(s=>s.done);
-    h+=`<div class="ex ${allDone?'done':''}" id="ex${ei}">
-      <div class="ex-head"><div class="num">${ei+1}</div><div class="name">${e.name}</div><div class="target">${e.sets}×${e.reps}<br><span class="rest-tag">rest ${fmtRest(e.rest)}</span></div></div>
+    h+=`<div class="ex ${allDone?'done':''} ${e.open?'open':''}" id="ex${ei}">
+      <div class="ex-head" onclick="toggleEx(${ei})"><div class="num">${ei+1}</div><div class="name">${e.name}</div><div class="target">${e.sets}×${e.reps}<br><span class="rest-tag">rest ${fmtRest(e.rest)}</span></div>${bump?'<span class="exbump">💪</span>':''}<div class="exchev">${e.open?'▾':'▸'}</div></div>
       ${e.note?`<div class="ex-note">${e.note}</div>`:''}
       ${lastTxt?`<div class="last-line">${lastTxt}</div>`:''}
+      ${bump?`<div class="bump-line">💪 Nailed all reps at ${bump.from} kg last time — add <b>+${bump.add} kg → ${bump.to} kg</b></div>`:''}
       <div class="sets"><div class="col-head"><span class="sn"></span><span class="c1">kg</span><span class="c2">reps</span><span class="c3"></span></div>`;
     e.log.forEach((s,si)=>{
       h+=`<div class="set-row"><span class="sn">Set ${si+1}</span>
-        <span class="fld"><input inputmode="decimal" value="${s.w}" placeholder="–" oninput="upd(${ei},${si},'w',this.value)"></span>
+        <span class="fld"><input inputmode="decimal" value="${s.w}" placeholder="${bump?bump.to:'–'}" oninput="upd(${ei},${si},'w',this.value)"></span>
         <span class="fld"><input inputmode="numeric" value="${s.r}" placeholder="${typeof e.reps==='number'?e.reps:''}" oninput="upd(${ei},${si},'r',this.value)"></span>
         <button class="chk ${s.done?'on':''}" onclick="toggleSet(${ei},${si})">✓</button></div>`;
     });
@@ -305,26 +347,32 @@ function renderLift(){
   app.innerHTML=h;
 }
 function upd(ei,si,f,v){SESSION.entries[ei].log[si][f]=v;}
+function toggleEx(ei){SESSION.entries[ei].open=!SESSION.entries[ei].open;renderLift();}
 function fmtRest(sec){if(!sec)return"";return sec<60?`${sec}s`:`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
-function toggleSet(ei,si){const e=SESSION.entries[ei],s=e.log[si];s.done=!s.done;
-  if(s.done){if(!s.r&&typeof e.reps==='number')s.r=String(e.reps);startTimer(e.rest||120);}renderLift();}
+function toggleSet(ei,si){const e=SESSION.entries[ei],s=e.log[si];const wasAll=e.log.every(x=>x.done);s.done=!s.done;
+  if(s.done){if(!s.r&&typeof e.reps==='number')s.r=String(e.reps);startTimer(e.rest||120);
+    if(!wasAll&&e.log.every(x=>x.done)){toast("Exercise done ✓💥");if(navigator.vibrate)navigator.vibrate(60);}}
+  renderLift();}
 function finishLift(){
   if(!SESSION.entries.some(e=>e.log.some(s=>s.w||s.r||s.done))){toast("Nothing logged yet");return;}
   DB.history.push({key:SESSION.key,type:'lift',ts:Date.now(),
     entries:SESSION.entries.map(e=>({name:e.name,target:`${e.sets}×${e.reps}`,sets:e.log.map(s=>({w:s.w,r:s.r,done:s.done}))}))});
-  save(DB);SESSION=null;stopTimer();toast("Session saved 💪");renderHome();
+  save(DB);SESSION=null;stopTimer();renderHome();celebrate('lift');
 }
 
 function renderRun(){
   view={screen:'session'};const p=PROGRAM[SESSION.key],r=SESSION.run,last=lastSession(SESSION.key);
   hdrTitle.textContent=p.name;backBtn.style.display="block";
+  const fixed=p.distMode==='fixed';
   let lastTxt="";
-  if(last&&last.run){lastTxt=`Last: ${last.run.dist} km in ${last.run.min}:${String(last.run.sec||0).padStart(2,'0')} · ${fmtDate(last.ts)}`;}
+  if(last&&last.run){const d=last.run.dist;lastTxt=`Last: ${d?d+' km in ':''}${last.run.min}:${String(last.run.sec||0).padStart(2,'0')} · ${fmtDate(last.ts)}`;}
+  const distLabel = p.distMode==='optional' ? 'Distance (optional)' : 'Distance';
   app.innerHTML=`<h2>${p.name} · ${p.sub}</h2>
     ${lastTxt?`<div class="last-line" style="padding-left:4px;margin-bottom:8px">${lastTxt}</div>`:''}
     <div class="run-form">
-      <label>Distance</label>
-      <div class="fld" style="position:relative"><input id="rDist" inputmode="decimal" value="${r.dist}" placeholder="5.0" oninput="runUpd()"><span class="u" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px">km</span></div>
+      ${fixed?`<div class="plate-out" style="text-align:left;padding:2px 2px 4px">Distance: <b>${p.dist} km</b> (parkrun — fixed)</div>`:`
+      <label>${distLabel}</label>
+      <div class="fld" style="position:relative"><input id="rDist" inputmode="decimal" value="${r.dist}" placeholder="5.0" oninput="runUpd()"><span class="u" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px">km</span></div>`}
       <label>Time</label>
       <div class="run-grid">
         <div class="fld"><input id="rMin" inputmode="numeric" value="${r.min}" placeholder="30" oninput="runUpd()"><span class="u">min</span></div>
@@ -332,7 +380,7 @@ function renderRun(){
       </div>
       <div class="pace" id="pace">—</div>
       <label>Effort (1 easy → 10 max)</label>
-      <input id="rEff" inputmode="numeric" value="${r.effort}" placeholder="5 — keep Tue/Thu easy!">
+      <input id="rEff" inputmode="numeric" value="${r.effort}" placeholder="5 — keep it easy!">
       <label>Notes (knee? weather? how it felt)</label>
       <textarea id="rNotes" placeholder="e.g. knee felt great, easy throughout">${r.notes}</textarea>
     </div>
@@ -341,7 +389,8 @@ function renderRun(){
   runUpd();
 }
 function runUpd(){
-  const dist=parseFloat(document.getElementById('rDist').value)||0;
+  const p=PROGRAM[SESSION.key];
+  const dist = p.distMode==='fixed' ? p.dist : (parseFloat(document.getElementById('rDist').value)||0);
   const min=parseInt(document.getElementById('rMin').value)||0;
   const sec=parseInt(document.getElementById('rSec').value)||0;
   const pace=document.getElementById('pace');
@@ -350,12 +399,37 @@ function runUpd(){
   else pace.textContent="—";
 }
 function finishRun(){
-  const dist=document.getElementById('rDist').value;
-  if(!dist){toast("Add a distance first");return;}
-  const run={dist:dist,min:document.getElementById('rMin').value||"0",sec:document.getElementById('rSec').value||"0",
-    effort:document.getElementById('rEff').value,notes:document.getElementById('rNotes').value};
+  const p=PROGRAM[SESSION.key],fixed=p.distMode==='fixed';
+  const min=document.getElementById('rMin').value||"0", sec=document.getElementById('rSec').value||"0";
+  const dist = fixed ? String(p.dist) : (document.getElementById('rDist').value||"");
+  const hasTime=(parseInt(min)||0)||(parseInt(sec)||0);
+  if(fixed){ if(!hasTime){toast("Add your time first");return;} }
+  else if(p.distMode==='required'){ if(!dist){toast("Add a distance first");return;} }
+  else { if(!hasTime){toast("Add your time first");return;} }
+  const run={dist:dist,min:min,sec:sec,effort:document.getElementById('rEff').value,notes:document.getElementById('rNotes').value};
   DB.history.push({key:SESSION.key,type:'run',ts:Date.now(),run});
-  save(DB);SESSION=null;toast("Run saved 🏃‍♀️");renderHome();
+  save(DB);SESSION=null;renderHome();celebrate('run');
+}
+
+/* ============ CHECK-IN (Run Club) ============ */
+function renderCheck(){
+  view={screen:'session'};const p=PROGRAM[SESSION.key],last=lastSession(SESSION.key);
+  hdrTitle.textContent=p.name;backBtn.style.display="block";
+  const lastTxt = last?`Last checked in ${fmtDate(last.ts)}`:"Not logged yet";
+  app.innerHTML=`<h2>${p.name}${p.sub?' · '+p.sub:''}</h2>
+    <div class="last-line" style="padding-left:4px;margin-bottom:8px">${lastTxt}</div>
+    <div class="run-form">
+      <div class="plate-out" style="text-align:left;padding:2px 2px 10px">Tap below to log that you showed up 👟</div>
+      <label>Notes (optional)</label>
+      <textarea id="cNotes" placeholder="e.g. 5k with the club, felt good">${SESSION.note||''}</textarea>
+    </div>
+    <button class="btn btn-good" onclick="finishCheck()">✓ I went!</button>
+    <button class="btn btn-ghost" onclick="leave()">Cancel</button><div style="height:10px"></div>`;
+}
+function finishCheck(){
+  const note=document.getElementById('cNotes').value;
+  DB.history.push({key:SESSION.key,type:'check',ts:Date.now(),note});
+  save(DB);SESSION=null;renderHome();celebrate('check');
 }
 
 /* ============ HISTORY ============ */
@@ -373,6 +447,9 @@ function renderHistory(){
       let pace="";if(dist>0&&tot){const pp=tot/dist;pace=` · ${Math.floor(pp/60)}:${String(Math.round(pp%60)).padStart(2,'0')}/km`;}
       h+=`<div class="runline">${s.run.dist} km in ${s.run.min}:${String(s.run.sec||0).padStart(2,'0')}${pace}${s.run.effort?` · effort ${s.run.effort}`:''}</div>`;
       if(s.run.notes)h+=`<ul><li>${s.run.notes}</li></ul>`;
+    } else if(s.type==='check'){
+      h+=`<div class="runline">✓ Checked in</div>`;
+      if(s.note)h+=`<ul><li>${s.note}</li></ul>`;
     } else if(s.entries){
       h+=`<ul>`;s.entries.forEach(e=>{const parts=e.sets.filter(x=>x.w||x.r).map(x=>`${x.w||0}×${x.r||0}`);
         if(parts.length)h+=`<li><b>${e.name}</b> — ${parts.join(', ')}</li>`;});h+=`</ul>`;
@@ -391,22 +468,23 @@ function renderGoals(){
       <div class="phase"><div class="ph">JUN–JUL</div><div class="pd"><b>Build the pull.</b> Heavy lat pulldowns + scapular pull-ups + dead hangs (build to 30 s).</div></div>
       <div class="phase"><div class="ph">AUG–SEP</div><div class="pd"><b>Negatives.</b> Jump to the top, lower slowly (3–5 s) × 3–5. Add band-assisted reps.</div></div>
       <div class="phase"><div class="ph">OCT–NOV</div><div class="pd"><b>Reduce assistance.</b> Thinner band each time you can do all reps clean.</div></div>
-      <div class="phase"><div class="ph">DEC</div><div class="pd"><b>Test.</b> Go for the strict rep. Practise Wed + Fri all the way through.</div></div>
+      <div class="phase"><div class="ph">DEC</div><div class="pd"><b>Test.</b> Go for the strict rep. Practise every Wednesday all the way through. 🎯</div></div>
+      <div class="pd" style="padding-top:8px;color:var(--muted);font-size:12.5px">Pull-ups are trained once a week now (Wednesday), so keep every session — the phases still switch by date automatically.</div>
+    </div>
+    <div class="info"><h3>🏋️ Strength — how it progresses</h3>
+      <ul>
+        <li><b>Double progression.</b> Stay at a weight until you hit the <b>top of the rep range on every set</b>, then add the smallest jump.</li>
+        <li><b>The app does the math.</b> Nail all your reps and next time you'll see a "add +X kg" prompt, snapped to weights your gym actually has (barbell +2.5, dumbbell +2, machine +2.5).</li>
+        <li><b>Exercises are in priority order</b> — top ones first; if you're short on 30 min, drop from the bottom.</li>
+      </ul>
     </div>
     <div class="info"><h3>🦵 Knee-care rules (runner's knee)</h3>
       <ul>
-        <li><b>Never run two days back-to-back</b> — your Tue/Thu/Sat spacing is perfect.</li>
-        <li><b>Build duration before intensity.</b> Tue &amp; Thu stay easy/conversational; parkrun is the one quality run.</li>
-        <li><b>≤10% more total run time per week</b>, then every 4th week cut back ~30% (recovery).</li>
-        <li><b>Cadence ~170–180</b>, shorter strides, land under your hips.</li>
-        <li><b>First twinge → back off.</b> The Monday glute/quad/hamstring work is your insurance — keep it up.</li>
-      </ul>
-    </div>
-    <div class="info"><h3>👗 Wedding — physique</h3>
-      <ul>
-        <li>Plan already targets shoulders, back, glutes &amp; core — the swimsuit muscles.</li>
-        <li>~1.6–2 g protein/kg/day; modest deficit if fat-loss is the goal — slow &amp; steady keeps the muscle.</li>
-        <li><b>Don't crash-diet the final fortnight</b> — it flattens the muscle you built.</li>
+        <li><b>Keep easy runs easy.</b> Thursday &amp; Sunday stay conversational; parkrun is your one quality run.</li>
+        <li><b>Build duration before intensity</b>, and back off at the first knee twinge — don't push through.</li>
+        <li><b>≤10% more total run time per week</b>, then every 4th week cut back ~30% (recovery week).</li>
+        <li><b>Cadence ~170–180</b>, shorter strides, land under your hips — less braking through the knee.</li>
+        <li><b>Monday &amp; Friday leg work is your knee insurance</b> — keep it up even in a down week.</li>
       </ul>
     </div>`;
 }
@@ -420,6 +498,7 @@ function renderTools(){
       <div class="set-row"><span class="sn">Total</span>
         <span class="fld"><input id="plTotal" inputmode="decimal" placeholder="60"><span class="u">kg</span></span>
         <span class="sn">Bar</span><span class="fld"><input id="plBar" inputmode="decimal" value="20"><span class="u">kg</span></span></div>
+      <div class="timer-pills" style="margin:6px 0 2px"><button onclick="document.getElementById('plBar').value=15;calcPlates()">15 kg bar</button><button onclick="document.getElementById('plBar').value=20;calcPlates()">20 kg bar</button></div>
       <button class="btn btn-ghost" style="margin-top:8px" onclick="calcPlates()">Calculate plates per side</button>
       <div class="plate-out" id="plOut"></div></div></div>
     <h2>Backup &amp; restore</h2>
@@ -437,7 +516,7 @@ function calcPlates(){
   document.getElementById('plOut').innerHTML=per===0?"Just the bar.":`Per side: <b>${out.join(' + ')||'–'}</b> kg`+(rem>0.01?` (≈${rem.toFixed(2)} short)`:'');
 }
 function exportData(){const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=`liftrun-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();toast("Backup downloaded");}
+  a.href=URL.createObjectURL(blob);a.download=`peachy-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();toast("Backup downloaded");}
 function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.history)throw 0;
     if(!confirm(`Import ${d.history.length} sessions? Replaces current data.`))return;DB=d;save(DB);toast("Imported ✓");renderHome();}
@@ -461,6 +540,61 @@ function tick(){let rem=Math.round((timerEnd-Date.now())/1000);
 document.getElementById('timerAdd').onclick=()=>{timerEnd+=30000;if(!timerInt)timerInt=setInterval(tick,250);tick();};
 document.getElementById('timerStop').onclick=stopTimer;
 function stopTimer(){clearInterval(timerInt);timerInt=null;tBar.classList.remove('show');document.body.classList.remove('timer-on');tTime.style.color="";}
+
+/* ============ CELEBRATION ============ */
+// Consecutive calendar days (ending today, or yesterday if nothing logged yet today) with a session
+function weekStreak(){
+  const days=new Set(DB.history.map(h=>new Date(h.ts).toDateString()));
+  let count=0; const d=new Date(); d.setHours(0,0,0,0);
+  if(!days.has(d.toDateString())) d.setDate(d.getDate()-1);
+  while(days.has(d.toDateString())){count++; d.setDate(d.getDate()-1);}
+  return {count};
+}
+const CHEERS={
+  lift:["Crushed it! 💪","Strong work! 🔥","That's the way! 💥","Beast mode ✅","Look at you go! 🏋️"],
+  run:["Nice run! 🏃‍♀️","Miles in the bank! 🏅","Flying today! 🌟","Legs earned it 🎉"],
+  check:["You showed up! 👏","That's a win ✅","Run club done! 👟","Consistency is everything 🔥"],
+};
+function celebrate(kind){
+  const list=CHEERS[kind]||CHEERS.lift;
+  let main=list[Math.floor(Math.random()*list.length)];
+  const streak=weekStreak();
+  let sub= streak.count>1?`${streak.count}-day streak 🔥`:"Logged & saved ✓";
+  if(streak.count && streak.count%7===0){ main="Full week done! 🎉"; sub=`${streak.count} days straight — incredible`; }
+  const total=DB.history.length;
+  if(total>0 && total%10===0){ main=`${total} sessions logged! 🏆`; sub="Milestone unlocked"; }
+  showCheer(main,sub); fireConfetti();
+  if(navigator.vibrate) navigator.vibrate([40,60,120]);
+  try{primeAudio();cheerBeep();}catch(e){}
+}
+function showCheer(main,sub){
+  const el=document.getElementById('cheer');
+  el.innerHTML=`${main}<div class="sub">${sub}</div>`;
+  el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200);
+}
+function cheerBeep(){if(!audioCtx)return;const t=audioCtx.currentTime;
+  [523,659,784].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=f;
+    o.connect(g);g.connect(audioCtx.destination);const off=i*0.12;
+    g.gain.setValueAtTime(0.0001,t+off);g.gain.exponentialRampToValueAtTime(0.35,t+off+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.22);
+    o.start(t+off);o.stop(t+off+0.24);});}
+let confettiRAF=null;
+function fireConfetti(){
+  const cv=document.getElementById('confetti'); if(!cv)return;
+  cv.width=window.innerWidth; cv.height=window.innerHeight; cv.classList.add('show');
+  const ctx=cv.getContext('2d'), colors=['#ff9a76','#ff5f8a','#ffd28a','#c98bff','#ff6fa5','#ffb38a'], parts=[];
+  for(let i=0;i<130;i++)parts.push({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*0.3,
+    r:6+Math.random()*6, c:colors[i%colors.length], vy:3+Math.random()*4, vx:-2+Math.random()*4,
+    rot:Math.random()*6, vr:-0.2+Math.random()*0.4});
+  const start=Date.now(); cancelAnimationFrame(confettiRAF);
+  (function frame(){
+    const t=Date.now()-start; ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);ctx.restore();});
+    if(t<2600) confettiRAF=requestAnimationFrame(frame);
+    else { ctx.clearRect(0,0,cv.width,cv.height); cv.classList.remove('show'); }
+  })();
+}
 
 /* ============ MISC ============ */
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
